@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import YouTube from './YouTube.astro';
+import LessonCard from './LessonCard.astro';
+import TrackTag from './TrackTag.astro';
+import { render } from 'astro:content';
+import { levels } from '../data/tracks';
+import { useT, homePath, formatDate } from '../i18n/ui';
+import { getLessons, getPublishedLessons, toSeconds, ytThumb, type Lesson } from '../lib/lessons';
+
+interface Props { lesson: Lesson }
+const { lesson } = Astro.props;
+const { data, lang } = lesson;
+const t = useT(lang);
+const { Content } = await render(lesson);
+
+const others = getPublishedLessons(await getLessons(lang)).filter((l) => l.slug !== lesson.slug);
+const sameTrack = others.filter((l) => l.data.track === data.track);
+const related = [...sameTrack, ...others.filter((l) => l.data.track !== data.track)].slice(0, 3);
+const relatedTitle = sameTrack.length ? t('lesson.related') : t('lesson.more');
+const playerId = `player-${lesson.slug}`;
+const ogImage = data.cover?.src ?? (data.youtubeId ? ytThumb(data.youtubeId, 'maxresdefault') : undefined);
+---
+
+<Base title={`${data.title} · Alec Knipphoff da Cruz`} description={data.description} image={ogImage}>
+  <article class="container-x pt-28 pb-20 sm:pt-32">
+    <a href={`${homePath(lang)}#lessons`} class="inline-flex items-center gap-2 font-mono text-xs text-muted transition hover:text-accent">
+      <span aria-hidden="true">←</span> {t('lesson.back')}
+    </a>
+
+    <header class="mt-8 max-w-4xl">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <TrackTag track={data.track} lang={lang} />
+        <span class="font-mono text-xs text-muted">{levels[data.level][lang]}</span>
+        {data.duration && <span class="font-mono text-xs text-muted">{data.duration}</span>}
+        {data.videoLang !== lang && <span class="chip py-0.5 text-[11px]">{t('lesson.videoLang')}</span>}
+      </div>
+      <h1 class="font-display mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{data.title}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-muted">{data.description}</p>
+    </header>
+
+    <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div class="min-w-0">
+        {data.youtubeId && <YouTube id={data.youtubeId} title={data.title} playLabel={t('lesson.play')} playerId={playerId} priority />}
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          {data.repo && (
+            <a href={data.repo} target="_blank" rel="noopener" class="btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+              {t('lesson.repo')}
+            </a>
+          )}
+          {data.youtubeId && (
+            <a href={`https://www.youtube.com/watch?v=${data.youtubeId}`} target="_blank" rel="noopener" class="btn-ghost">{t('lesson.youtube')} ↗</a>
+          )}
+        </div>
+
+        <div class="prose-lesson mt-12 max-w-3xl">
+          <Content />
+        </div>
+      </div>
+
+      <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start">
+        {data.learn.length > 0 && (
+          <div class="card p-5">
+            <h2 class="font-mono text-xs text-accent uppercase">{t('lesson.learn')}</h2>
+            <ul class="mt-4 space-y-3">
+              {data.learn.map((item) => (
+                <li class="flex gap-3 text-sm leading-relaxed text-fg/85">
+                  <span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent"></span>{item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {data.timestamps.length > 0 && data.youtubeId && (
+          <div class="card p-5">
+            <h2 class="font-mono text-xs text-accent uppercase">{t('lesson.timestamps')}</h2>
+            <ol class="mt-3">
+              {data.timestamps.map((ts) => (
+                <li>
+                  <button type="button" data-seek={toSeconds(ts.time)} data-target={playerId} class="flex min-h-11 w-full items-center gap-4 rounded-lg px-2 text-left text-sm text-fg/85 transition hover:bg-white/5 hover:text-accent">
+                    <span class="font-mono text-xs text-muted">{ts.time}</span>{ts.label}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+        {data.tags.length > 0 && (
+          <div class="flex flex-wrap gap-1.5">{data.tags.map((tag) => <span class="chip">{tag}</span>)}</div>
+        )}
+        {data.publishedAt && (
+          <p class="font-mono text-xs text-muted">{t('lesson.published')} {formatDate(data.publishedAt, lang)}</p>
+        )}
+      </aside>
+    </div>
+
+    {related.length > 0 && (
+      <section class="mt-24 border-t border-line pt-12">
+        <h2 class="font-display text-2xl font-semibold">{relatedTitle}</h2>
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {related.map((l) => <LessonCard lesson={l} />)}
+        </div>
+      </section>
+    )}
+  </article>
+</Base>

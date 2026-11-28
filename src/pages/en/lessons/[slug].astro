@@ -1,0 +1,14 @@
+---
+import LessonPage from '../../../components/LessonPage.astro';
+import { getLessons, type Lesson } from '../../../lib/lessons';
+
+export async function getStaticPaths() {
+  const lessons = await getLessons('en');
+  // coming-soon lessons and the intro do not get a page
+  return lessons
+    .filter((l) => l.data.status === 'publicado' && l.data.youtubeId && !l.data.isPresentation)
+    .map((lesson) => ({ params: { slug: lesson.slug }, props: { lesson } }));
+}
+const { lesson } = Astro.props as { lesson: Lesson };
+---
+<LessonPage lesson={lesson} />

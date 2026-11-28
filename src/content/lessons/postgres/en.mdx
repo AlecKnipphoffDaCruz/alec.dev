@@ -1,0 +1,30 @@
+---
+youtubeId: n2Fluyr3lbc
+title: "[MOCK] PostgreSQL in 100 seconds"
+shortTitle: PostgreSQL
+track: banco
+level: iniciante
+duration: "2:37"
+publishedAt: 2026-11-15
+description: A quick tour of the most loved relational database and why it holds up in production.
+learn:
+  - What makes PostgreSQL different from other databases
+  - Advanced types like JSONB and arrays
+  - When an index helps (and when it hurts)
+timestamps:
+  - { time: "00:00", label: "Introduction" }
+  - { time: "00:45", label: "Types and extensions" }
+  - { time: "01:50", label: "In practice" }
+tags: [postgresql, sql]
+repo: https://github.com/AlecKnipphoffDaCruz
+videoLang: en
+---
+
+## Summary
+
+A short intro for anyone following the upcoming database lessons. Next up: **indexes and how to read an `EXPLAIN`**.
+
+```sql
+EXPLAIN ANALYZE
+SELECT * FROM users WHERE email = 'someone@example.com';
+```

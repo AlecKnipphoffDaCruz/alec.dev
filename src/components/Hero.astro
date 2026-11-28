@@ -1,0 +1,38 @@
+---
+import Background from './Background.astro';
+import { profile } from '../data/profile';
+import { getLang, useT } from '../i18n/ui';
+const t = useT(getLang(Astro.url));
+---
+
+<section class="relative isolate overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
+  <Background />
+  <div class="container-x">
+    <p class="font-mono text-xs text-muted sm:text-sm">{t('hero.eyebrow')}</p>
+    <h1 class="hero-title font-display mt-6 max-w-4xl font-semibold text-fg">
+      {t('hero.title.a')} <span class="text-accent">{t('hero.title.b')}</span>
+    </h1>
+    <div class="mt-8 max-w-2xl space-y-4 text-base leading-relaxed text-muted sm:text-lg">
+      <p>{t('hero.p1')}</p>
+      <p>{t('hero.p2')}</p>
+    </div>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a href="#intro" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+        {t('hero.cta.primary')}
+      </a>
+      <a href="#lessons" class="btn-ghost">{t('hero.cta.secondary')}</a>
+    </div>
+    <ul class="mt-12 flex flex-wrap gap-2">
+      {profile.stack.map((s) => <li class="chip">{s}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero-title {
+    font-size: clamp(44px, 6.4vw, 84px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+</style>

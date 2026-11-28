@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" font-family="ui-monospace, monospace" font-size="14">
+  <rect width="800" height="260" fill="#0d0d0d"/>
+  <g fill="#111" stroke="#2a2a2a">
+    <rect x="30" y="90" width="170" height="80" rx="12"/>
+    <rect x="315" y="90" width="170" height="80" rx="12"/>
+    <rect x="600" y="90" width="170" height="80" rx="12"/>
+  </g>
+  <g fill="#f2f2f2" text-anchor="middle">
+    <text x="115" y="135">Cliente</text>
+    <text x="400" y="135">Keycloak</text>
+    <text x="685" y="135">API</text>
+  </g>
+  <g stroke="#22D3EE" stroke-width="2" fill="none">
+    <path d="M200 115 H315" marker-end="url(#a)"/>
+    <path d="M315 150 H200" marker-end="url(#a)"/>
+    <path d="M200 205 Q400 245 600 165" marker-end="url(#a)"/>
+  </g>
+  <g fill="#a3a3a3" text-anchor="middle" font-size="12">
+    <text x="257" y="105">1. login</text>
+    <text x="257" y="170">2. code → token</text>
+    <text x="400" y="250">3. Authorization: Bearer &lt;jwt&gt;</text>
+  </g>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22D3EE"/></marker></defs>
+</svg>

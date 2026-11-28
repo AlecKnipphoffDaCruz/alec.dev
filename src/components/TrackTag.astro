@@ -1,0 +1,10 @@
+---
+import { tracks, type TrackSlug } from '../data/tracks';
+import type { Lang } from '../i18n/ui';
+interface Props { track: TrackSlug; lang: Lang }
+const { track, lang } = Astro.props;
+const { color, name } = tracks[track];
+---
+<span class="inline-flex items-center gap-1.5 font-mono text-xs" style={`color:${color}`}>
+  <span class="size-1.5 rounded-full" style={`background:${color}`}></span>{name[lang]}
+</span>

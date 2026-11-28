@@ -1,0 +1,68 @@
+---
+import LessonCard from './LessonCard.astro';
+import { tracks, trackOrder } from '../data/tracks';
+import type { Lesson } from '../lib/lessons';
+import { useT, type Lang } from '../i18n/ui';
+interface Props { lessons: Lesson[]; lang: Lang }
+const { lessons, lang } = Astro.props;
+const t = useT(lang);
+const filters = [{ slug: 'todos', label: t('lessons.all') }, ...trackOrder.map((s) => ({ slug: s, label: tracks[s].name[lang] }))];
+---
+
+<section id="lessons" class="container-x py-20 sm:py-28">
+  <div class="reveal">
+    <p class="section-label">{t('lessons.label')}</p>
+    <h2 class="section-title">{t('lessons.title')}</h2>
+  </div>
+
+  <div class="mt-8 -mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label={t('lessons.label')}>
+    {filters.map((f, i) => (
+      <button
+        type="button"
+        data-filter={f.slug}
+        aria-pressed={i === 0 ? 'true' : 'false'}
+        class="filter-chip min-h-11 shrink-0 rounded-full border border-line px-4 font-mono text-xs text-muted transition hover:text-fg"
+      >{f.label}</button>
+    ))}
+  </div>
+
+  <div id="lesson-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {lessons.map((l) => <div class="reveal" data-item={l.data.track}><LessonCard lesson={l} /></div>)}
+  </div>
+  <p id="lesson-empty" class="mt-8 hidden text-muted">{t('lessons.empty')}</p>
+</section>
+
+<style>
+  .filter-chip[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: #000;
+  }
+</style>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const items = document.querySelectorAll<HTMLElement>('[data-item]');
+  const empty = document.getElementById('lesson-empty')!;
+
+  function apply(slug: string, push: boolean) {
+    const valid = [...chips].some((c) => c.dataset.filter === slug) ? slug : 'todos';
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === valid)));
+    let shown = 0;
+    items.forEach((el) => {
+      const show = valid === 'todos' || el.dataset.item === valid;
+      el.hidden = !show;
+      if (show) { shown++; el.classList.add('is-visible'); }
+    });
+    empty.classList.toggle('hidden', shown > 0);
+    if (push) {
+      const url = new URL(location.href);
+      valid === 'todos' ? url.searchParams.delete('trilha') : url.searchParams.set('trilha', valid);
+      history.replaceState(null, '', url);
+    }
+  }
+
+  chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.filter!, true)));
+  const initial = new URL(location.href).searchParams.get('trilha');
+  if (initial) apply(initial, false);
+</script>

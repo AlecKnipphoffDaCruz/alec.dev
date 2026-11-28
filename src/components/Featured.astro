@@ -1,0 +1,31 @@
+---
+import LessonCard from './LessonCard.astro';
+import type { Lesson } from '../lib/lessons';
+import { useT, type Lang } from '../i18n/ui';
+interface Props { featured?: Lesson; latest?: Lesson; lang: Lang }
+const { featured, latest, lang } = Astro.props;
+const t = useT(lang);
+---
+
+{(featured || latest) && (
+  <section id="featured" class="container-x py-20 sm:py-28">
+    <div class="reveal">
+      <p class="section-label">{t('featured.label')}</p>
+      <h2 class="section-title">{t('featured.title')}</h2>
+    </div>
+    <div class="mt-10 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+      {featured && (
+        <div class="reveal flex flex-col gap-3">
+          <p class="font-mono text-xs text-muted">★ {t('featured.badge')}</p>
+          <LessonCard lesson={featured} size="lg" />
+        </div>
+      )}
+      {latest && (
+        <div class="reveal flex flex-col gap-3">
+          <p class="font-mono text-xs text-muted">↳ {t('featured.latest')}</p>
+          <LessonCard lesson={latest} />
+        </div>
+      )}
+    </div>
+  </section>
+)}

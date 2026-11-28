@@ -1,0 +1,30 @@
+---
+youtubeId: n2Fluyr3lbc
+title: "[MOCK] PostgreSQL em 100 segundos"
+shortTitle: PostgreSQL
+track: banco
+level: iniciante
+duration: "2:37"
+publishedAt: 2026-11-15
+description: Visão rápida do banco relacional mais querido e por que ele aguenta produção.
+learn:
+  - O que torna o PostgreSQL diferente de outros bancos
+  - Tipos avançados como JSONB e arrays
+  - Quando um índice ajuda (e quando atrapalha)
+timestamps:
+  - { time: "00:00", label: "Introdução" }
+  - { time: "00:45", label: "Tipos e extensões" }
+  - { time: "01:50", label: "Na prática" }
+tags: [postgresql, sql]
+repo: https://github.com/AlecKnipphoffDaCruz
+videoLang: en
+---
+
+## Resumo
+
+Uma introdução curta para quem vai acompanhar as próximas aulas de banco de dados. Na sequência vamos ver **índices e como ler um `EXPLAIN`**.
+
+```sql
+EXPLAIN ANALYZE
+SELECT * FROM users WHERE email = 'alguem@exemplo.com';
+```

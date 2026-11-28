@@ -1,0 +1,47 @@
+---
+youtubeId: 996OiexHze0
+title: "[MOCK] OAuth 2.0 and OpenID Connect without the jargon"
+shortTitle: OAuth2 & OIDC
+track: backend
+level: intermediario
+duration: "1:01:28"
+publishedAt: 2026-11-10
+description: Authorization flows, tokens, and where Keycloak fits in.
+learn:
+  - The difference between authentication and authorization
+  - How the Authorization Code Flow with PKCE works
+  - What goes inside a JWT and how to validate it
+  - Where OpenID Connect complements OAuth2
+timestamps:
+  - { time: "00:00", label: "Introduction" }
+  - { time: "04:10", label: "The problem OAuth solves" }
+  - { time: "12:35", label: "Authorization Code Flow" }
+  - { time: "25:50", label: "OpenID Connect and the ID token" }
+tags: [oauth2, jwt, keycloak, spring-security]
+repo: https://github.com/AlecKnipphoffDaCruz
+featured: true
+videoLang: en
+---
+
+import { Image } from 'astro:assets';
+import fluxo from './fluxo.svg';
+
+## Why this lesson exists
+
+On the authentication team, most bugs didn't come from code, they came from **misunderstanding who trusts whom**. This lesson builds the mental model before a single line of Spring Security.
+
+## The flow in one picture
+
+<Image src={fluxo} alt="Authorization Code flow: client, authorization server and API" />
+
+1. The client redirects the user to the authorization server (Keycloak).
+2. The user signs in and the server returns a single-use **code**.
+3. The backend exchanges the code for an **access token** (and an ID token, with OIDC).
+4. The API validates the JWT signature on every request, without calling Keycloak.
+
+> **Tip:** never validate a JWT by just decoding it. Always check the signature, `iss`, `aud` and `exp`.
+
+## Going further
+
+- Run the repository and swap the `client_secret` for PKCE.
+- Let the token expire and watch the refresh happen.

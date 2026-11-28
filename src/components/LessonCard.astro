@@ -1,0 +1,57 @@
+---
+import TrackTag from './TrackTag.astro';
+import { tracks } from '../data/tracks';
+import { lessonPath, useT } from '../i18n/ui';
+import { ytThumb, type Lesson } from '../lib/lessons';
+import { Image } from 'astro:assets';
+
+interface Props { lesson: Lesson; size?: 'md' | 'lg' }
+const { lesson, size = 'md' } = Astro.props;
+const { data, slug, lang } = lesson;
+const t = useT(lang);
+const soon = data.status === 'em-breve' || !data.youtubeId;
+const color = tracks[data.track].color;
+const Tag = soon ? 'div' : 'a';
+---
+
+<Tag
+  href={soon ? undefined : lessonPath(lang, slug)}
+  data-track={data.track}
+  class:list={[
+    'lesson-card card group flex h-full flex-col overflow-hidden transition duration-300',
+    soon ? 'opacity-70' : 'hover:-translate-y-[3px]',
+  ]}
+  style={`--track:${color}`}
+>
+  <div class="relative aspect-video overflow-hidden border-b border-line bg-black">
+    {data.cover ? (
+      <Image src={data.cover} alt="" widths={[480, 960]} sizes="(min-width: 1024px) 33vw, 100vw" class="h-full w-full object-cover" />
+    ) : data.youtubeId ? (
+      <img src={ytThumb(data.youtubeId)} alt="" loading="lazy" decoding="async" class="h-full w-full object-cover opacity-85 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-100" />
+    ) : (
+      <div class="flex h-full w-full flex-col justify-end p-5" style={`background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, ${color} 18%, transparent), transparent 60%), #050505`}>
+        <span class="font-display text-2xl font-semibold tracking-tight" style={`color:${color}`}>{data.shortTitle ?? data.title}</span>
+      </div>
+    )}
+    {soon && (
+      <span class="absolute top-3 right-3 rounded-full border border-line bg-black/80 px-2.5 py-1 font-mono text-[11px] text-fg">{t('lesson.soon')}</span>
+    )}
+    {!soon && data.duration && (
+      <span class="absolute right-3 bottom-3 rounded-md bg-black/80 px-1.5 py-0.5 font-mono text-[11px] text-fg">{data.duration}</span>
+    )}
+  </div>
+  <div class="flex flex-1 flex-col gap-3 p-5">
+    <TrackTag track={data.track} lang={lang} />
+    <h3 class:list={['font-display font-semibold tracking-tight text-fg', size === 'lg' ? 'text-2xl' : 'text-lg leading-snug']}>{data.title}</h3>
+    <p class="line-clamp-2 text-sm text-muted">{data.description}</p>
+    {data.tags.length > 0 && (
+      <div class="mt-auto flex flex-wrap gap-1.5 pt-2">
+        {data.tags.slice(0, 4).map((tag) => <span class="chip px-2 py-0.5 text-[11px]">{tag}</span>)}
+      </div>
+    )}
+  </div>
+</Tag>
+
+<style>
+  a.lesson-card:hover { border-color: var(--track); }
+</style>
