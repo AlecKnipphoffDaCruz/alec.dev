@@ -46,9 +46,9 @@ export const ui = {
     'about.title': 'Sobre',
     'about.lead': 'Desenvolvedor backend Java em Santa Cruz do Sul, RS.',
     'about.p1':
-      'Estudo Ciência da Computação na UNISC e comecei no backend construindo coisas que precisavam funcionar de verdade. Na KTO, uma plataforma de iGaming, fui Software Developer Apprentice no time de cadastro, autenticação e KYC: trabalhei com OAuth2, Keycloak e JWT, organizei código em arquitetura hexagonal e migrei um consumer Kafka do monolito para um microserviço.',
+      'Estudo Ciência da Computação na UNISC e trabalho com backend Java. Na KTO, uma plataforma de iGaming, fui Software Developer Apprentice no time de cadastro, autenticação e KYC, e participei ativamente do dia a dia do time: da concepção e do desenvolvimento de novas funcionalidades às discussões de arquitetura e às decisões técnicas, sempre com sistemas rodando em produção. Antes disso, atuei como desenvolvedor full stack autônomo.',
     'about.p2':
-      'Também acompanhei deploys e logs com Kubernetes e ArgoCD e criei um agente de verificação de logs com o Claude. Fora isso, atuei como dev full stack autônomo. Este canal é minha forma de consolidar o que aprendo e mostrar como eu penso sobre sistemas.',
+      'Gosto de backend porque é onde as decisões têm consequência de verdade: escolhas de arquitetura, de dados e de integração aparecem rápido quando o sistema está no ar. O que me prende é entender o porquê de cada escolha, não só o como. É isso que eu quero passar nas aulas: menos receita pronta e mais do raciocínio por trás dela.',
     'about.exp': 'Experiência',
     'about.edu': 'Formação e certificações',
     'about.stack': 'Stack',
@@ -100,9 +100,9 @@ export const ui = {
     'about.title': 'About',
     'about.lead': 'Java backend developer based in Santa Cruz do Sul, Brazil.',
     'about.p1':
-      'I study Computer Science at UNISC and got into backend by building things that had to actually work. At KTO, an iGaming platform, I was a Software Developer Apprentice on the sign-up, authentication and KYC team: I worked with OAuth2, Keycloak and JWT, organized code with hexagonal architecture, and migrated a Kafka consumer from the monolith to a microservice.',
+      "I study Computer Science at UNISC and work as a Java backend developer. At KTO, an iGaming platform, I was a Software Developer Apprentice on the sign-up, authentication and KYC team, and I took an active part in the team's day-to-day: from designing and building new features to architecture discussions and technical decisions, always with systems running in production. Before that, I worked as a freelance full stack developer.",
     'about.p2':
-      'I also followed deploys and logs with Kubernetes and ArgoCD, and built a log-checking agent using Claude. Beyond that, I worked as a freelance full stack developer. This channel is how I consolidate what I learn and show how I think about systems.',
+      "I love backend because it's where decisions really matter: architecture, data and integration choices show up fast once a system is live. What keeps me hooked is understanding the why behind each choice, not just the how. That's what I want to share in these lessons: fewer ready-made recipes, more of the reasoning behind them.",
     'about.exp': 'Experience',
     'about.edu': 'Education and certifications',
     'about.stack': 'Stack',
