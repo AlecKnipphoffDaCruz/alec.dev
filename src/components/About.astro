@@ -18,7 +18,7 @@ const groups = [
 <section class="container-x py-12">
   <div class="grid items-start gap-14 lg:grid-cols-[minmax(0,380px)_1fr] lg:gap-20">
     <div class="photo-drag relative mx-auto w-full max-w-[340px] lg:mx-0 lg:mt-4" data-drag>
-      <Window title="alec.jpg" class="-rotate-2 transition-transform duration-300 hover:rotate-0" bodyClass="bg-black">
+      <Window title="alec.jpg" class="photo-window" bodyClass="bg-black">
         <Image src={photo} alt={profile.name} widths={[340, 680]} sizes="340px" class="aspect-square w-full object-cover" loading="eager" draggable="false" />
       </Window>
       <p class="mt-4 text-center font-mono text-[11px] text-muted lg:text-left">📍 {profile.location}</p>
@@ -56,6 +56,18 @@ const groups = [
     ))}
   </div>
 </section>
+
+<style>
+  :global(.photo-window) {
+    transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.4, 1.5), box-shadow 0.45s;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .photo-drag:hover :global(.photo-window) {
+      transform: rotate(-3deg) translateY(-6px) scale(1.03);
+      box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.9), 0 0 0 1px color-mix(in srgb, var(--color-accent) 35%, transparent);
+    }
+  }
+</style>
 
 <script>
   // Janela da foto arrastável (só com mouse/caneta; no toque a página rola normal)

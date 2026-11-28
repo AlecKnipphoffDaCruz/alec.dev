@@ -25,7 +25,8 @@ const langs = Object.keys(languages) as Lang[];
 <button
   id="menubar-tab"
   type="button"
-  class="island fixed top-2.5 left-1/2 z-40 flex h-8 min-w-28 -translate-x-1/2 items-center justify-center rounded-full bg-black px-5 font-mono text-[11px] tracking-wide text-white/75 shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_8px_24px_-6px_rgba(0,0,0,0.8)] transition-all duration-300 ease-out hover:min-w-36 hover:text-white"
+  style="transform: translateX(-50%)"
+  class="island fixed top-2.5 left-1/2 z-40 flex h-8 min-w-28 items-center justify-center rounded-full bg-black px-5 font-mono text-[11px] tracking-wide text-white/75 shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_8px_24px_-6px_rgba(0,0,0,0.8)] transition-all duration-300 ease-out hover:min-w-36 hover:text-white"
   aria-controls="menubar"
 >
   {t('nav.menu')}
@@ -92,8 +93,11 @@ const langs = Object.keys(languages) as Lang[];
     const atTop = scrollY < 24;
     const open = hover || focus || langOpen || pinned || (scrollUp && scrollY > 80) || (!isHome && atTop);
     bar.toggleAttribute('data-open', open);
-    tab.style.opacity = open ? '0' : '1';
-    tab.style.pointerEvents = open ? 'none' : 'auto';
+    // a ilha só aparece no topo da home, para nunca cobrir conteúdo
+    const showTab = isHome && atTop && !open;
+    tab.style.opacity = showTab ? '1' : '0';
+    tab.style.transform = `translateX(-50%) translateY(${showTab ? 0 : -12}px)`;
+    tab.style.pointerEvents = showTab ? 'auto' : 'none';
   };
 
   addEventListener('scroll', () => {

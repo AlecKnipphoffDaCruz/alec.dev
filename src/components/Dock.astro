@@ -18,7 +18,7 @@ const groups = [stackMain, stackExtra];
         {gi > 0 && <li class="dock-sep mx-1 hidden w-px self-stretch bg-white/15 sm:block" aria-hidden="true"></li>}
         {g.map((item) => (
           <li class="dock-item group relative">
-            <span class="dock-label pointer-events-none absolute bottom-full left-1/2 mb-3 -translate-x-1/2 rounded-md border border-white/10 bg-[#2a2a2d]/95 px-2.5 py-1 text-center text-xs whitespace-nowrap text-fg opacity-0 shadow-lg transition">
+            <span class="dock-label pointer-events-none absolute bottom-full left-1/2 z-20 mb-3 rounded-md border border-white/10 bg-[#2a2a2d]/95 px-2.5 py-1 text-center text-xs whitespace-nowrap text-fg opacity-0 shadow-lg transition">
               <span class="font-medium">{item.name}</span>
               <span class="block font-mono text-[10px] text-muted">{item.note[lang]}</span>
             </span>
@@ -37,12 +37,16 @@ const groups = [stackMain, stackExtra];
     transform-origin: bottom center;
     transition: transform 0.2s cubic-bezier(0.3, 0.7, 0.4, 1.4);
   }
+  .dock-item { position: relative; }
+  .dock-item:hover { z-index: 10; }
+  .dock-label { transform: translate(-50%, 4px); transition: opacity 0.15s, transform 0.2s; }
   .dock-item:hover .dock-label,
-  .dock-icon:focus-visible + .dock-label,
   .dock-item:focus-within .dock-label { opacity: 1; }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .dock-item:hover .dock-icon { transform: scale(1.45) translateY(-6px); }
+    /* a legenda sobe junto para não ficar atrás do ícone ampliado */
+    .dock-item:hover .dock-label { transform: translate(-50%, -34px); }
     .dock-item:hover + .dock-item .dock-icon,
     .dock-item:has(+ .dock-item:hover) .dock-icon { transform: scale(1.18) translateY(-2px); }
     .dock-item:active .dock-icon { animation: bounce 0.5s ease; }
