@@ -4,7 +4,6 @@ import YouTube from './YouTube.astro';
 import LessonCard from './LessonCard.astro';
 import TrackTag from './TrackTag.astro';
 import { render } from 'astro:content';
-import { levels } from '../data/tracks';
 import { useT, lessonsPath, formatDate } from '../i18n/ui';
 import Window from './Window.astro';
 import { getLessons, getPublishedLessons, toSeconds, ytThumb, type Lesson } from '../lib/lessons';
@@ -32,7 +31,6 @@ const ogImage = data.cover?.src ?? (data.youtubeId ? ytThumb(data.youtubeId, 'ma
     <header class="mt-8 max-w-4xl">
       <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
         <TrackTag track={data.track} lang={lang} />
-        <span class="font-mono text-xs text-muted">{levels[data.level][lang]}</span>
         {data.duration && <span class="font-mono text-xs text-muted">{data.duration}</span>}
         {data.videoLang !== lang && <span class="chip py-0.5 text-[11px]">{t('lesson.videoLang')}</span>}
       </div>

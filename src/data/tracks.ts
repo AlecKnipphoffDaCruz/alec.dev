@@ -13,8 +13,3 @@ export const tracks: Record<TrackSlug, { name: Record<Lang, string>; color: stri
 
 export const trackOrder: TrackSlug[] = ['backend', 'banco', 'arquitetura', 'mensageria', 'cloud'];
 
-export const levels: Record<string, Record<Lang, string>> = {
-  iniciante: { pt: 'Iniciante', en: 'Beginner' },
-  intermediario: { pt: 'Intermediário', en: 'Intermediate' },
-  avancado: { pt: 'Avançado', en: 'Advanced' },
-};

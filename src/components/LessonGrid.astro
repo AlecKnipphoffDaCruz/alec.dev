@@ -52,12 +52,12 @@ const filters = [{ slug: 'todos', label: t('lessons.all') }, ...trackOrder.map((
     empty.classList.toggle('hidden', shown > 0);
     if (push) {
       const url = new URL(location.href);
-      valid === 'todos' ? url.searchParams.delete('trilha') : url.searchParams.set('trilha', valid);
+      valid === 'todos' ? url.searchParams.delete('tema') : url.searchParams.set('tema', valid);
       history.replaceState(null, '', url);
     }
   }
 
   chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.filter!, true)));
-  const initial = new URL(location.href).searchParams.get('trilha');
+  const initial = new URL(location.href).searchParams.get('tema');
   if (initial) apply(initial, false);
 </script>

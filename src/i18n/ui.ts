@@ -5,9 +5,9 @@ export const ui = {
   pt: {
     'meta.title': 'Alec Knipphoff da Cruz · Backend Java em vídeo',
     'meta.description':
-      'Vídeo-aulas de backend, banco de dados, arquitetura, mensageria e cloud, explicadas a partir de experiência real em produção.',
+      'Portfólio em vídeo: projetos e conceitos de backend explicados por quem constrói, com o código aberto.',
     'nav.home': 'Início',
-    'nav.lessons': 'Aulas',
+    'nav.lessons': 'Vídeos',
     'nav.about': 'Sobre',
     'nav.menu': 'Menu',
     'nav.lang': 'Idioma',
@@ -20,26 +20,26 @@ export const ui = {
     'hero.p1':
       'Sou desenvolvedor backend Java. Trabalhei num time de cadastro, autenticação e KYC com Spring Boot, Kafka, Keycloak e PostgreSQL.',
     'hero.p2':
-      'Aqui eu transformo isso em aulas: o conceito, o código e os problemas do mundo real. Cada aula vem com um repositório aberto.',
-    'hero.cta.primary': 'Ver as aulas',
+      'Em vez de só listar projetos, aqui eu mostro em vídeo como penso, construo e decido. Cada vídeo registra um projeto ou conceito que eu domino, com o código aberto para conferir.',
+    'hero.cta.primary': 'Ver os vídeos',
     'hero.cta.secondary': 'Sobre mim',
     'home.latest': 'Comece por aqui',
-    'home.all': 'Ver todas as aulas',
+    'home.all': 'Ver todos os vídeos',
     'featured.badge': 'Destaque',
     'featured.latest': 'Mais recente',
-    'lessons.title': 'Aulas',
+    'lessons.title': 'Vídeos',
     'lessons.intro':
-      'Backend, banco de dados, arquitetura, mensageria e cloud. Cada aula tem vídeo, explicação escrita e código.',
-    'lessons.all': 'Todas',
-    'lessons.empty': 'Nenhuma aula nesta trilha ainda.',
+      'Projetos e conceitos de backend, banco de dados, arquitetura, mensageria e cloud, explicados com código e com as decisões por trás deles.',
+    'lessons.all': 'Todos',
+    'lessons.empty': 'Nenhum vídeo neste tema ainda.',
     'lesson.soon': 'Em breve',
-    'lesson.back': 'Todas as aulas',
-    'lesson.learn': 'O que você vai aprender',
+    'lesson.back': 'Todos os vídeos',
+    'lesson.learn': 'Neste vídeo',
     'lesson.timestamps': 'Capítulos',
     'lesson.repo': 'Ver repositório',
     'lesson.youtube': 'Assistir no YouTube',
-    'lesson.related': 'Continue na trilha',
-    'lesson.more': 'Outras aulas',
+    'lesson.related': 'Mais sobre este tema',
+    'lesson.more': 'Outros vídeos',
     'lesson.published': 'Publicado em',
     'lesson.videoLang': 'Vídeo em inglês',
     'lesson.play': 'Reproduzir vídeo',
@@ -48,20 +48,20 @@ export const ui = {
     'about.p1':
       'Estudo Ciência da Computação na UNISC e trabalho com backend Java. Na KTO, uma plataforma de iGaming, fui Software Developer Apprentice no time de cadastro, autenticação e KYC, e participei ativamente do dia a dia do time: da concepção e do desenvolvimento de novas funcionalidades às discussões de arquitetura e às decisões técnicas, sempre com sistemas rodando em produção. Antes disso, atuei como desenvolvedor full stack autônomo.',
     'about.p2':
-      'Gosto de backend porque é onde as decisões têm consequência de verdade: escolhas de arquitetura, de dados e de integração aparecem rápido quando o sistema está no ar. Quase todo problema tem mais de um caminho, e cada um cobra seu preço em desempenho, consistência, complexidade ou prazo. O que me prende é pesar esses trade-offs e entender o porquê de cada escolha, não só o como. É isso que eu quero passar nas aulas: menos receita pronta e mais do raciocínio por trás dela.',
+      'Gosto de backend porque é onde as decisões têm consequência de verdade: escolhas de arquitetura, de dados e de integração aparecem rápido quando o sistema está no ar. Quase todo problema tem mais de um caminho, e cada um cobra seu preço em desempenho, consistência, complexidade ou prazo. O que me prende é pesar esses trade-offs e entender o porquê de cada escolha, não só o como. É isso que eu registro aqui: menos receita pronta e mais do raciocínio por trás dela.',
     'about.exp': 'Experiência',
     'about.edu': 'Formação e certificações',
     'about.stack': 'Stack',
     'contact.title': 'Bora conversar?',
-    'contact.text': 'Sugestão de aula, dúvida ou proposta: me chama em qualquer um destes canais.',
+    'contact.text': 'Quer conversar sobre um projeto, tirar uma dúvida ou fazer uma proposta? Me chama em qualquer um destes canais.',
     'footer.rights': 'Feito com Astro.',
   },
   en: {
     'meta.title': 'Alec Knipphoff da Cruz · Java Backend on video',
     'meta.description':
-      'Video lessons on backend, databases, architecture, messaging and cloud, explained from real production experience.',
+      'A video portfolio: backend projects and concepts explained by someone who builds them, with open code.',
     'nav.home': 'Home',
-    'nav.lessons': 'Lessons',
+    'nav.lessons': 'Videos',
     'nav.about': 'About',
     'nav.menu': 'Menu',
     'nav.lang': 'Language',
@@ -74,26 +74,26 @@ export const ui = {
     'hero.p1':
       "I'm a Java backend developer. I worked on a sign-up, authentication and KYC team with Spring Boot, Kafka, Keycloak and PostgreSQL.",
     'hero.p2':
-      'Here I turn that into lessons: the concept, the code, and real-world problems. Every lesson comes with an open repository.',
-    'hero.cta.primary': 'Browse lessons',
+      'Instead of just listing projects, here I show on video how I think, build and decide. Each video documents a project or concept I know well, with the code open for you to check.',
+    'hero.cta.primary': 'Browse videos',
     'hero.cta.secondary': 'About me',
     'home.latest': 'Start here',
-    'home.all': 'See all lessons',
+    'home.all': 'See all videos',
     'featured.badge': 'Featured',
     'featured.latest': 'Latest',
-    'lessons.title': 'Lessons',
+    'lessons.title': 'Videos',
     'lessons.intro':
-      'Backend, databases, architecture, messaging and cloud. Every lesson has a video, a written explanation and code.',
+      'Backend, database, architecture, messaging and cloud projects and concepts, explained with code and the decisions behind them.',
     'lessons.all': 'All',
-    'lessons.empty': 'No lessons in this track yet.',
+    'lessons.empty': 'No videos on this topic yet.',
     'lesson.soon': 'Coming soon',
-    'lesson.back': 'All lessons',
-    'lesson.learn': "What you'll learn",
+    'lesson.back': 'All videos',
+    'lesson.learn': 'In this video',
     'lesson.timestamps': 'Chapters',
     'lesson.repo': 'View repository',
     'lesson.youtube': 'Watch on YouTube',
-    'lesson.related': 'Keep going in this track',
-    'lesson.more': 'More lessons',
+    'lesson.related': 'More on this topic',
+    'lesson.more': 'More videos',
     'lesson.published': 'Published on',
     'lesson.videoLang': 'Video in Portuguese',
     'lesson.play': 'Play video',
@@ -102,12 +102,12 @@ export const ui = {
     'about.p1':
       "I study Computer Science at UNISC and work as a Java backend developer. At KTO, an iGaming platform, I was a Software Developer Apprentice on the sign-up, authentication and KYC team, and I took an active part in the team's day-to-day: from designing and building new features to architecture discussions and technical decisions, always with systems running in production. Before that, I worked as a freelance full stack developer.",
     'about.p2':
-      "I love backend because it's where decisions really matter: architecture, data and integration choices show up fast once a system is live. Almost every problem has more than one solution, and each one costs something in performance, consistency, complexity or time. What keeps me hooked is weighing those trade-offs and understanding the why behind each choice, not just the how. That's what I want to share in these lessons: fewer ready-made recipes, more of the reasoning behind them.",
+      "I love backend because it's where decisions really matter: architecture, data and integration choices show up fast once a system is live. Almost every problem has more than one solution, and each one costs something in performance, consistency, complexity or time. What keeps me hooked is weighing those trade-offs and understanding the why behind each choice, not just the how. That's what I document here: fewer ready-made recipes, more of the reasoning behind them.",
     'about.exp': 'Experience',
     'about.edu': 'Education and certifications',
     'about.stack': 'Stack',
     'contact.title': "Let's talk?",
-    'contact.text': 'Lesson ideas, questions or opportunities: reach out on any of these.',
+    'contact.text': 'Want to talk about a project, ask a question or make an offer? Reach out on any of these.',
     'footer.rights': 'Built with Astro.',
   },
 } as const;
@@ -125,7 +125,7 @@ export function getLang(url: URL): Lang {
 /** Rotas por idioma */
 const paths = {
   home: { pt: '/', en: '/en/' },
-  lessons: { pt: '/aulas/', en: '/en/lessons/' },
+  lessons: { pt: '/videos/', en: '/en/videos/' },
   about: { pt: '/sobre/', en: '/en/about/' },
 } as const;
 export type Page = keyof typeof paths;
@@ -138,14 +138,14 @@ export const lessonPath = (lang: Lang, slug: string) => `${paths.lessons[lang]}$
 /** Qual página do menu está ativa */
 export function currentPage(url: URL): Page {
   const p = url.pathname.replace(/^\/en/, '') || '/';
-  if (p.startsWith('/aulas') || p.startsWith('/lessons')) return 'lessons';
+  if (p.startsWith('/videos')) return 'lessons';
   if (p.startsWith('/sobre') || p.startsWith('/about')) return 'about';
   return 'home';
 }
 
 /** Rota equivalente no outro idioma (usada pelo seletor de idioma) */
 export function alternatePath(url: URL, target: Lang): string {
-  const lesson = url.pathname.match(/^\/(?:en\/lessons|aulas)\/([^/]+)/);
+  const lesson = url.pathname.match(/^\/(?:en\/)?videos\/([^/]+)/);
   if (lesson) return lessonPath(target, lesson[1]);
   return pagePath(currentPage(url), target);
 }

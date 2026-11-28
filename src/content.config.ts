@@ -10,7 +10,6 @@ const lessons = defineCollection({
       title: z.string(),
       shortTitle: z.string().optional(),
       track: z.enum(['backend', 'banco', 'arquitetura', 'mensageria', 'cloud']),
-      level: z.enum(['iniciante', 'intermediario', 'avancado']),
       duration: z.string().optional(),
       publishedAt: z.coerce.date().nullable().default(null),
       description: z.string(),
