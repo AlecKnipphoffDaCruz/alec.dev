@@ -37,17 +37,12 @@ export const experience: Item[] = [
   {
     role: { pt: 'Software Developer Apprentice', en: 'Software Developer Apprentice' },
     org: 'KTO · Apollo Operations',
-    period: { pt: 'até out/2026', en: 'until Oct 2026' },
+    period: { pt: 'mar/2025 – out/2026', en: 'Mar 2025 – Oct 2026' },
   },
   {
     role: { pt: 'Desenvolvedor full stack autônomo', en: 'Freelance Full Stack Developer' },
     org: 'Teccon Engenharia e Tecnologia',
     period: { pt: 'fev/2026 – jun/2026', en: 'Feb 2026 – Jun 2026' },
-  },
-  {
-    role: { pt: 'Co-fundador', en: 'Co-founder' },
-    org: 'Clyst',
-    period: { pt: 'startup', en: 'startup' },
   },
 ];
 

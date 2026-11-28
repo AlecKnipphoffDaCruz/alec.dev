@@ -50,7 +50,7 @@ Uma landing page pessoal que reúne **vídeo-aulas gravadas por mim** sobre back
 - Inglês avançado (EF SET C2)
 
 **Experiência**
-- **Aprendiz de tecnologia, KTO** (plataforma de iGaming, contratado pela Apollo Operations), até out/2026
+- **Software Developer Apprentice, KTO** (plataforma de iGaming, contratado pela Apollo Operations), mar/2025 a out/2026
   - Time de cadastro, autenticação e KYC
   - Arquitetura hexagonal (convenção de pastas `zin` / `zout` / `zdto`)
   - O cadastro disparava um evento no Kafka; migrei um consumer desse evento do monolito para um microserviço
@@ -58,7 +58,6 @@ Uma landing page pessoal que reúne **vídeo-aulas gravadas por mim** sobre back
   - Kubernetes em nível básico: declaração de paths de endpoints e acompanhamento de logs e deploys no ArgoCD
   - Criei um agente de verificação de logs usando o Claude
 - **Desenvolvedor full stack autônomo, Teccon Engenharia e Tecnologia** (fev/2026 a jun/2026)
-- **Co-fundador da Clyst** (startup)
 - **Voluntário na APAE** de Santa Cruz do Sul (mar/2023 a ago/2023)
 
 **Stack**

@@ -11,7 +11,7 @@ const src = (i: StackItem) => icons[`../assets/stack/${i.icon}.svg`]?.default.sr
 const groups = [stackMain, stackExtra];
 ---
 
-<div class="dock-wrap flex justify-center">
+<div class="dock-wrap flex justify-center" style="overflow-x: clip">
   <ul class="dock flex flex-wrap items-end justify-center gap-2 rounded-[22px] border border-white/10 bg-white/[0.06] p-2.5 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.7)] backdrop-blur-xl sm:flex-nowrap">
     {groups.map((g, gi) => (
       <>
