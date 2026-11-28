@@ -48,7 +48,7 @@ export const ui = {
     'about.p1':
       'Estudo Ciência da Computação na UNISC e trabalho com backend Java. Na KTO, uma plataforma de iGaming, fui Software Developer Apprentice no time de cadastro, autenticação e KYC, e participei ativamente do dia a dia do time: da concepção e do desenvolvimento de novas funcionalidades às discussões de arquitetura e às decisões técnicas, sempre com sistemas rodando em produção. Antes disso, atuei como desenvolvedor full stack autônomo.',
     'about.p2':
-      'Gosto de backend porque é onde as decisões têm consequência de verdade: escolhas de arquitetura, de dados e de integração aparecem rápido quando o sistema está no ar. O que me prende é entender o porquê de cada escolha, não só o como. É isso que eu quero passar nas aulas: menos receita pronta e mais do raciocínio por trás dela.',
+      'Gosto de backend porque é onde as decisões têm consequência de verdade: escolhas de arquitetura, de dados e de integração aparecem rápido quando o sistema está no ar. Quase todo problema tem mais de um caminho, e cada um cobra seu preço em desempenho, consistência, complexidade ou prazo. O que me prende é pesar esses trade-offs e entender o porquê de cada escolha, não só o como. É isso que eu quero passar nas aulas: menos receita pronta e mais do raciocínio por trás dela.',
     'about.exp': 'Experiência',
     'about.edu': 'Formação e certificações',
     'about.stack': 'Stack',
@@ -102,7 +102,7 @@ export const ui = {
     'about.p1':
       "I study Computer Science at UNISC and work as a Java backend developer. At KTO, an iGaming platform, I was a Software Developer Apprentice on the sign-up, authentication and KYC team, and I took an active part in the team's day-to-day: from designing and building new features to architecture discussions and technical decisions, always with systems running in production. Before that, I worked as a freelance full stack developer.",
     'about.p2':
-      "I love backend because it's where decisions really matter: architecture, data and integration choices show up fast once a system is live. What keeps me hooked is understanding the why behind each choice, not just the how. That's what I want to share in these lessons: fewer ready-made recipes, more of the reasoning behind them.",
+      "I love backend because it's where decisions really matter: architecture, data and integration choices show up fast once a system is live. Almost every problem has more than one solution, and each one costs something in performance, consistency, complexity or time. What keeps me hooked is weighing those trade-offs and understanding the why behind each choice, not just the how. That's what I want to share in these lessons: fewer ready-made recipes, more of the reasoning behind them.",
     'about.exp': 'Experience',
     'about.edu': 'Education and certifications',
     'about.stack': 'Stack',
