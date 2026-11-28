@@ -58,21 +58,31 @@ const t = useT(lang);
     line-height: 1.04;
     letter-spacing: -0.035em;
   }
-  .hero-window { --w: 100%; max-width: var(--w); }
+  .hero { --w: 100%; }
+  .hero-window { max-width: var(--w); }
   @media (min-width: 1024px) {
-    /* largura máxima que ainda cabe na altura da tela (16:9 + barra + legenda) */
-    .hero-window { --w: min(1100px, 88vw, calc((100dvh - 190px) * 16 / 9)); }
+    .hero {
+      /* largura máxima que ainda cabe na altura da tela (16:9 + barra + legenda) */
+      --w: min(1100px, 88vw, calc((100dvh - 190px) * 16 / 9));
+      --scale: 0.5;
+      --gap: 56px;
+      /* composição final (janela encolhida + texto) centralizada */
+      --sw: calc(var(--w) * var(--scale));
+      --tw: min(520px, calc(100vw - var(--sw) - var(--gap) - 8vw));
+      --gx: calc((100vw - var(--sw) - var(--gap) - var(--tw)) / 2);
+    }
   }
+  @media (min-width: 1280px) { .hero { --scale: 0.58; } }
 
   @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
     .hero.is-animated { height: 230vh; }
     .is-animated .hero-stage { position: sticky; top: 0; height: 100dvh; padding: 0; }
-    .hero.is-animated { --e: 0; --scale: 0.6; }
+    .hero.is-animated { --e: 0; }
     .is-animated .hero-window {
       width: var(--w);
       transform-origin: left center;
       transform:
-        translateX(calc(var(--e) * (5vw - (100vw - var(--w)) / 2)))
+        translateX(calc(var(--e) * (var(--gx) - (100vw - var(--w)) / 2)))
         scale(calc(1 - var(--e) * (1 - var(--scale))));
       will-change: transform;
     }
@@ -80,10 +90,8 @@ const t = useT(lang);
     .is-animated .hero-text {
       position: absolute;
       top: 50%;
-      /* começa logo depois da janela já encolhida */
-      --left: calc(5vw + min(1100px, 88vw, calc((100dvh - 190px) * 16 / 9)) * var(--scale) + 56px);
-      left: var(--left);
-      width: min(560px, calc(100vw - var(--left) - 5vw));
+      left: calc(var(--gx) + var(--sw) + var(--gap));
+      width: var(--tw);
       margin: 0;
       opacity: var(--tx, 0);
       transform: translateY(calc(-50% + (1 - var(--tx, 0)) * 28px));

@@ -9,11 +9,33 @@ export const profile = {
   stack: ['Java', 'Spring Boot', 'PostgreSQL', 'Kafka', 'Keycloak', 'Docker', 'AWS'],
 };
 
+/** Ícones em src/assets/stack/<icon>.svg */
+export type StackItem = { name: string; icon: string; note: Record<Lang, string> };
+
+export const stackMain: StackItem[] = [
+  { name: 'Java', icon: 'java', note: { pt: 'linguagem principal', en: 'main language' } },
+  { name: 'Spring Boot', icon: 'spring', note: { pt: 'APIs e microserviços', en: 'APIs and microservices' } },
+  { name: 'PostgreSQL', icon: 'postgresql', note: { pt: 'banco do dia a dia', en: 'everyday database' } },
+  { name: 'Kafka', icon: 'apachekafka', note: { pt: 'eventos entre serviços', en: 'events between services' } },
+  { name: 'Keycloak', icon: 'keycloak', note: { pt: 'OAuth2, OIDC e JWT', en: 'OAuth2, OIDC and JWT' } },
+  { name: 'Docker', icon: 'docker', note: { pt: 'tudo roda em container', en: 'everything runs in a container' } },
+  { name: 'AWS', icon: 'amazonwebservices', note: { pt: 'Cloud Practitioner', en: 'Cloud Practitioner' } },
+];
+
+export const stackExtra: StackItem[] = [
+  { name: 'Kubernetes', icon: 'kubernetes', note: { pt: 'básico', en: 'basics' } },
+  { name: 'Argo CD', icon: 'argocd', note: { pt: 'deploys e logs', en: 'deploys and logs' } },
+  { name: 'React', icon: 'react', note: { pt: 'front quando precisa', en: 'frontend when needed' } },
+  { name: 'Tailwind', icon: 'tailwindcss', note: { pt: 'este site', en: 'this site' } },
+  { name: 'Git', icon: 'git', note: { pt: 'sempre', en: 'always' } },
+  { name: 'Python', icon: 'python', note: { pt: 'machine learning na faculdade', en: 'ML at university' } },
+];
+
 type Item = { role: Record<Lang, string>; org: string; period: Record<Lang, string> };
 
 export const experience: Item[] = [
   {
-    role: { pt: 'Aprendiz de tecnologia', en: 'Technology Apprentice' },
+    role: { pt: 'Software Developer Apprentice', en: 'Software Developer Apprentice' },
     org: 'KTO · Apollo Operations',
     period: { pt: 'até out/2026', en: 'until Oct 2026' },
   },

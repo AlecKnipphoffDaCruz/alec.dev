@@ -46,7 +46,7 @@ export const ui = {
     'about.title': 'Sobre',
     'about.lead': 'Desenvolvedor backend Java em Santa Cruz do Sul, RS.',
     'about.p1':
-      'Estudo Ciência da Computação na UNISC e comecei no backend construindo coisas que precisavam funcionar de verdade. Na KTO, uma plataforma de iGaming, fui aprendiz de tecnologia no time de cadastro, autenticação e KYC: trabalhei com OAuth2, Keycloak e JWT, organizei código em arquitetura hexagonal e migrei um consumer Kafka do monolito para um microserviço.',
+      'Estudo Ciência da Computação na UNISC e comecei no backend construindo coisas que precisavam funcionar de verdade. Na KTO, uma plataforma de iGaming, fui Software Developer Apprentice no time de cadastro, autenticação e KYC: trabalhei com OAuth2, Keycloak e JWT, organizei código em arquitetura hexagonal e migrei um consumer Kafka do monolito para um microserviço.',
     'about.p2':
       'Também acompanhei deploys e logs com Kubernetes e ArgoCD e criei um agente de verificação de logs com o Claude. Fora isso, atuei como dev full stack autônomo e sou co-fundador da Clyst. Este canal é minha forma de consolidar o que aprendo e mostrar como eu penso sobre sistemas.',
     'about.exp': 'Experiência',
@@ -100,7 +100,7 @@ export const ui = {
     'about.title': 'About',
     'about.lead': 'Java backend developer based in Santa Cruz do Sul, Brazil.',
     'about.p1':
-      'I study Computer Science at UNISC and got into backend by building things that had to actually work. At KTO, an iGaming platform, I was a technology apprentice on the sign-up, authentication and KYC team: I worked with OAuth2, Keycloak and JWT, organized code with hexagonal architecture, and migrated a Kafka consumer from the monolith to a microservice.',
+      'I study Computer Science at UNISC and got into backend by building things that had to actually work. At KTO, an iGaming platform, I was a Software Developer Apprentice on the sign-up, authentication and KYC team: I worked with OAuth2, Keycloak and JWT, organized code with hexagonal architecture, and migrated a Kafka consumer from the monolith to a microservice.',
     'about.p2':
       'I also followed deploys and logs with Kubernetes and ArgoCD, and built a log-checking agent using Claude. Beyond that, I worked as a freelance full stack developer and I am a co-founder of Clyst. This channel is how I consolidate what I learn and show how I think about systems.',
     'about.exp': 'Experience',

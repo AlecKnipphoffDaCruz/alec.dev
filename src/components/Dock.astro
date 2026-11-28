@@ -1,0 +1,54 @@
+---
+/** Dock estilo macOS com as stacks: ampliação no hover + legenda em cima. */
+import type { ImageMetadata } from 'astro';
+import { stackMain, stackExtra, type StackItem } from '../data/profile';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const icons = import.meta.glob<{ default: ImageMetadata }>('../assets/stack/*.svg', { eager: true });
+const src = (i: StackItem) => icons[`../assets/stack/${i.icon}.svg`]?.default.src;
+const groups = [stackMain, stackExtra];
+---
+
+<div class="dock-wrap flex justify-center">
+  <ul class="dock flex flex-wrap items-end justify-center gap-2 rounded-[22px] border border-white/10 bg-white/[0.06] p-2.5 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.7)] backdrop-blur-xl sm:flex-nowrap">
+    {groups.map((g, gi) => (
+      <>
+        {gi > 0 && <li class="dock-sep mx-1 hidden w-px self-stretch bg-white/15 sm:block" aria-hidden="true"></li>}
+        {g.map((item) => (
+          <li class="dock-item group relative">
+            <span class="dock-label pointer-events-none absolute bottom-full left-1/2 mb-3 -translate-x-1/2 rounded-md border border-white/10 bg-[#2a2a2d]/95 px-2.5 py-1 text-center text-xs whitespace-nowrap text-fg opacity-0 shadow-lg transition">
+              <span class="font-medium">{item.name}</span>
+              <span class="block font-mono text-[10px] text-muted">{item.note[lang]}</span>
+            </span>
+            <span class="dock-icon grid size-12 place-items-center rounded-[13px] bg-gradient-to-b from-[#2e2e33] to-[#222226] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] sm:size-14" tabindex="0" aria-label={`${item.name}: ${item.note[lang]}`}>
+              <img src={src(item)} alt="" width="30" height="30" class="size-7 sm:size-8" loading="lazy" />
+            </span>
+          </li>
+        ))}
+      </>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .dock-icon {
+    transform-origin: bottom center;
+    transition: transform 0.2s cubic-bezier(0.3, 0.7, 0.4, 1.4);
+  }
+  .dock-item:hover .dock-label,
+  .dock-icon:focus-visible + .dock-label,
+  .dock-item:focus-within .dock-label { opacity: 1; }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .dock-item:hover .dock-icon { transform: scale(1.45) translateY(-6px); }
+    .dock-item:hover + .dock-item .dock-icon,
+    .dock-item:has(+ .dock-item:hover) .dock-icon { transform: scale(1.18) translateY(-2px); }
+    .dock-item:active .dock-icon { animation: bounce 0.5s ease; }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: scale(1.45) translateY(-6px); }
+    40% { transform: scale(1.45) translateY(-22px); }
+  }
+</style>

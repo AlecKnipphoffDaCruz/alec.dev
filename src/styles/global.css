@@ -4,11 +4,11 @@
   /* Troque só esta linha para mudar a cor de destaque do site inteiro */
   --color-accent: #22d3ee;
 
-  --color-bg: #0a0a0a;
-  --color-surface: #111111;
-  --color-line: #222222;
+  --color-bg: #161618;
+  --color-surface: #1e1e21;
+  --color-line: #2c2c30;
   --color-fg: #f2f2f2;
-  --color-muted: #a3a3a3;
+  --color-muted: #a8a8ae;
 
   --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
@@ -79,7 +79,7 @@
 /* "Papel de parede" discreto atrás de tudo */
 .wallpaper {
   background:
-    radial-gradient(60% 50% at 85% -10%, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 70%),
+    radial-gradient(60% 50% at 85% -10%, color-mix(in srgb, var(--color-accent) 9%, transparent), transparent 70%),
     radial-gradient(50% 40% at -10% 110%, color-mix(in srgb, var(--color-accent) 6%, transparent), transparent 70%),
     var(--color-bg);
 }
