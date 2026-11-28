@@ -1,0 +1,18 @@
+---
+/** Janela estilo macOS: barra com as 3 bolinhas + título. */
+interface Props { title?: string; class?: string; bodyClass?: string }
+const { title, class: cls, bodyClass } = Astro.props;
+---
+
+<div class:list={['mac-window overflow-hidden rounded-xl border border-white/10 bg-[#141414] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]', cls]}>
+  <div class="relative flex h-9 items-center border-b border-black/60 bg-gradient-to-b from-[#2a2a2a] to-[#222] px-3.5">
+    <div class="flex gap-2" aria-hidden="true">
+      <span class="size-3 rounded-full bg-[#ff5f57]"></span>
+      <span class="size-3 rounded-full bg-[#febc2e]"></span>
+      <span class="size-3 rounded-full bg-[#28c840]"></span>
+    </div>
+    {title && <p class="absolute inset-x-20 truncate text-center font-mono text-xs text-white/55">{title}</p>}
+    <slot name="toolbar" />
+  </div>
+  <div class={bodyClass}><slot /></div>
+</div>

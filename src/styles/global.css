@@ -75,3 +75,11 @@
   .prose-lesson img { @apply h-auto w-full rounded-xl border border-line; }
   .prose-lesson hr { @apply border-line; }
 }
+
+/* "Papel de parede" discreto atrás de tudo */
+.wallpaper {
+  background:
+    radial-gradient(60% 50% at 85% -10%, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 70%),
+    radial-gradient(50% 40% at -10% 110%, color-mix(in srgb, var(--color-accent) 6%, transparent), transparent 70%),
+    var(--color-bg);
+}

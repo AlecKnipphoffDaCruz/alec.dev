@@ -1,17 +1,17 @@
 ---
 import LessonCard from './LessonCard.astro';
 import type { Lesson } from '../lib/lessons';
-import { useT, type Lang } from '../i18n/ui';
+import { useT, pagePath, type Lang } from '../i18n/ui';
 interface Props { featured?: Lesson; latest?: Lesson; lang: Lang }
 const { featured, latest, lang } = Astro.props;
 const t = useT(lang);
 ---
 
 {(featured || latest) && (
-  <section id="featured" class="container-x py-20 sm:py-28">
-    <div class="reveal">
-      <p class="section-label">{t('featured.label')}</p>
-      <h2 class="section-title">{t('featured.title')}</h2>
+  <section class="container-x py-24 sm:py-32">
+    <div class="reveal flex flex-wrap items-end justify-between gap-4">
+      <h2 class="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{t('home.latest')}</h2>
+      <a href={pagePath('lessons', lang)} class="font-mono text-sm text-muted transition hover:text-accent">{t('home.all')} →</a>
     </div>
     <div class="mt-10 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
       {featured && (

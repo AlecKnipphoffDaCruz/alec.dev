@@ -1,0 +1,130 @@
+---
+/**
+ * Barra de menu estilo macOS. Fica escondida e aparece quando:
+ *  - o mouse encosta no topo da tela (ou na "aba" de menu)
+ *  - o usuário rola para cima
+ *  - está no topo de uma página que não é a home
+ *  - recebe foco pelo teclado
+ */
+import { getLang, useT, pagePath, alternatePath, currentPage, languages, type Lang, type Page } from '../i18n/ui';
+import { profile } from '../data/profile';
+
+const lang = getLang(Astro.url);
+const t = useT(lang);
+const active = currentPage(Astro.url);
+const items: { page: Page; label: string }[] = [
+  { page: 'home', label: t('nav.home') },
+  { page: 'lessons', label: t('nav.lessons') },
+  { page: 'about', label: t('nav.about') },
+];
+const langs = Object.keys(languages) as Lang[];
+---
+
+<div id="menubar-zone" class="fixed inset-x-0 top-0 z-50 h-3" aria-hidden="true"></div>
+
+<button
+  id="menubar-tab"
+  type="button"
+  class="fixed top-0 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-b-xl border border-t-0 border-white/10 bg-black/60 px-4 pt-1 pb-1.5 font-mono text-[11px] text-white/60 backdrop-blur-md transition duration-300 hover:text-white"
+  aria-controls="menubar"
+>
+  <span class="flex gap-1" aria-hidden="true"><span class="size-1.5 rounded-full bg-[#ff5f57]"></span><span class="size-1.5 rounded-full bg-[#febc2e]"></span><span class="size-1.5 rounded-full bg-[#28c840]"></span></span>
+  {t('nav.menu')}
+</button>
+
+<header
+  id="menubar"
+  data-home={active === 'home' ? '' : undefined}
+  class="fixed inset-x-0 top-0 z-50 -translate-y-full border-b border-white/10 bg-[#161616]/80 backdrop-blur-xl backdrop-saturate-150 transition-transform duration-300 ease-out data-[open]:translate-y-0"
+>
+  <nav class="flex h-8 items-center gap-1 px-3 text-[13px] sm:px-4" aria-label="Menu">
+    <a href={pagePath('home', lang)} class="mr-2 flex items-center gap-1.5 rounded px-2 py-0.5 font-mono font-semibold hover:bg-white/10">
+      <span class="grid size-4 place-items-center rounded-[4px] bg-accent text-[10px] leading-none text-black">a</span>
+      <span>alec<span class="text-accent">.dev</span></span>
+    </a>
+    {items.map((i) => (
+      <a
+        href={pagePath(i.page, lang)}
+        aria-current={i.page === active ? 'page' : undefined}
+        class:list={['rounded px-2 py-0.5 transition hover:bg-white/10', i.page === active ? 'font-semibold text-fg' : 'text-fg/70']}
+      >{i.label}</a>
+    ))}
+
+    <div class="ml-auto flex items-center gap-1">
+      <a href={profile.github} target="_blank" rel="noopener" class="hidden rounded px-2 py-0.5 text-fg/70 hover:bg-white/10 hover:text-fg sm:block" aria-label="GitHub">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+      </a>
+      <a href={profile.linkedin} target="_blank" rel="noopener" class="hidden rounded px-2 py-0.5 text-fg/70 hover:bg-white/10 hover:text-fg sm:block" aria-label="LinkedIn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      </a>
+
+      <div class="relative">
+        <button id="lang-btn" type="button" class="flex items-center gap-1 rounded px-2 py-0.5 font-mono text-xs font-semibold hover:bg-white/10" aria-haspopup="menu" aria-expanded="false" aria-label={t('nav.lang')}>
+          <span class="rounded-[3px] border border-fg/60 px-1 leading-4">{lang.toUpperCase()}</span>
+        </button>
+        <div id="lang-menu" role="menu" class="absolute top-full right-0 mt-1.5 hidden w-52 rounded-lg border border-white/10 bg-[#202020]/95 p-1 text-[13px] shadow-2xl backdrop-blur-xl">
+          {langs.map((l) => (
+            <a role="menuitem" href={alternatePath(Astro.url, l)} hreflang={l} class="flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-accent hover:text-black">
+              <span class="w-3 text-center">{l === lang ? '✓' : ''}</span>
+              <span class="rounded-[3px] border border-current px-1 font-mono text-[10px] leading-4">{l.toUpperCase()}</span>
+              {languages[l]}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <span id="menubar-clock" class="hidden pl-2 text-fg/80 tabular-nums sm:block" data-lang={lang === 'en' ? 'en-US' : 'pt-BR'}></span>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const bar = document.getElementById('menubar')!;
+  const tab = document.getElementById('menubar-tab')!;
+  const zone = document.getElementById('menubar-zone')!;
+  const langBtn = document.getElementById('lang-btn')!;
+  const langMenu = document.getElementById('lang-menu')!;
+  const clock = document.getElementById('menubar-clock')!;
+  const isHome = bar.hasAttribute('data-home');
+
+  let hover = false, focus = false, langOpen = false, scrollUp = false, pinned = false;
+  let lastY = scrollY;
+
+  const render = () => {
+    const atTop = scrollY < 24;
+    const open = hover || focus || langOpen || pinned || (scrollUp && scrollY > 80) || (!isHome && atTop);
+    bar.toggleAttribute('data-open', open);
+    tab.style.opacity = open ? '0' : '1';
+    tab.style.pointerEvents = open ? 'none' : 'auto';
+  };
+
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (Math.abs(y - lastY) > 6) { scrollUp = y < lastY; lastY = y; pinned = false; }
+    render();
+  }, { passive: true });
+
+  zone.addEventListener('pointerenter', () => { hover = true; render(); });
+  tab.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; render(); } });
+  bar.addEventListener('pointerenter', () => { hover = true; render(); });
+  bar.addEventListener('pointerleave', () => { hover = false; setTimeout(render, 250); });
+  tab.addEventListener('click', () => { pinned = true; render(); });
+  bar.addEventListener('focusin', () => { focus = true; render(); });
+  bar.addEventListener('focusout', () => { focus = bar.contains(document.activeElement); setTimeout(render, 0); });
+
+  const setLang = (open: boolean) => {
+    langOpen = open;
+    langMenu.classList.toggle('hidden', !open);
+    langBtn.setAttribute('aria-expanded', String(open));
+    render();
+  };
+  langBtn.addEventListener('click', (e) => { e.stopPropagation(); setLang(!langOpen); });
+  document.addEventListener('click', (e) => { if (langOpen && !langMenu.contains(e.target as Node)) setLang(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setLang(false); pinned = false; render(); } });
+
+  const fmt = new Intl.DateTimeFormat(clock.dataset.lang, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const tick = () => { clock.textContent = fmt.format(new Date()).replace(/\./g, ''); };
+  tick(); setInterval(tick, 20_000);
+
+  render();
+</script>

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from './PageHeader.astro';
+import LessonGrid from './LessonGrid.astro';
+import { getLessons, getGrid } from '../lib/lessons';
+import { useT, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<Base title={`${t('lessons.title')} · Alec Knipphoff da Cruz`}>
+  <PageHeader title={t('lessons.title')} lead={t('lessons.intro')} path={lang === 'en' ? '/lessons' : '/aulas'} />
+  <LessonGrid lessons={getGrid(await getLessons(lang))} lang={lang} />
+</Base>

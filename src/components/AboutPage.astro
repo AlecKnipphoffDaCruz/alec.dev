@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from './PageHeader.astro';
+import About from './About.astro';
+import Contact from './Contact.astro';
+import { useT, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<Base title={`${t('about.title')} · Alec Knipphoff da Cruz`}>
+  <PageHeader title={t('about.title')} lead={t('about.lead')} path={lang === 'en' ? '/about' : '/sobre'} />
+  <About lang={lang} />
+  <Contact lang={lang} />
+</Base>

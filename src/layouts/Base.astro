@@ -3,7 +3,7 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
-import Header from '../components/Header.astro';
+import MenuBar from '../components/MenuBar.astro';
 import Footer from '../components/Footer.astro';
 import { getLang, useT, alternatePath } from '../i18n/ui';
 
@@ -45,7 +45,8 @@ const alt = lang === 'pt' ? 'en' : 'pt';
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-black">
       {lang === 'pt' ? 'Pular para o conteúdo' : 'Skip to content'}
     </a>
-    <Header />
+    <div class="wallpaper pointer-events-none fixed inset-0 -z-10" aria-hidden="true"></div>
+    <MenuBar />
     <main id="main">
       <slot />
     </main>

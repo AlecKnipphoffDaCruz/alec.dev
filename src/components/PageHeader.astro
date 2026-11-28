@@ -1,0 +1,9 @@
+---
+interface Props { title: string; lead?: string; path: string }
+const { title, lead, path } = Astro.props;
+---
+<header class="container-x pt-28 pb-4 sm:pt-36">
+  <p class="font-mono text-xs text-muted">~/alec.dev<span class="text-accent">{path}</span></p>
+  <h1 class="font-display mt-3 text-5xl font-semibold tracking-tight sm:text-6xl">{title}</h1>
+  {lead && <p class="mt-4 max-w-2xl text-lg text-muted">{lead}</p>}
+</header>

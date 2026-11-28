@@ -8,11 +8,13 @@ interface Props {
   /** id do player para os timestamps conseguirem pular o vídeo */
   playerId?: string;
   priority?: boolean;
+  /** sem borda/raio, para usar dentro de <Window> */
+  bare?: boolean;
 }
-const { id, title, playLabel, playerId, priority = false } = Astro.props;
+const { id, title, playLabel, playerId, priority = false, bare = false } = Astro.props;
 ---
 
-<div class="yt relative aspect-video w-full overflow-hidden rounded-2xl border border-line bg-surface" data-yt={id} data-player-id={playerId}>
+<div class:list={['yt relative aspect-video w-full overflow-hidden bg-black', !bare && 'rounded-2xl border border-line']} data-yt={id} data-player-id={playerId}>
   <button type="button" class="yt-btn group absolute inset-0 h-full w-full cursor-pointer" aria-label={`${playLabel}: ${title}`}>
     <img
       src={ytThumb(id, 'maxresdefault')}

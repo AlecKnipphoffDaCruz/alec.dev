@@ -1,0 +1,124 @@
+---
+/**
+ * Primeira tela: o vídeo de apresentação numa janela macOS.
+ * Ao rolar (desktop), a janela encolhe para a esquerda e o texto entra pela direita.
+ * No celular e com prefers-reduced-motion, vira um layout estático empilhado.
+ */
+import Window from './Window.astro';
+import YouTube from './YouTube.astro';
+import { profile } from '../data/profile';
+import { useT, pagePath, type Lang } from '../i18n/ui';
+import type { Lesson } from '../lib/lessons';
+
+interface Props { lesson?: Lesson; lang: Lang }
+const { lesson, lang } = Astro.props;
+const t = useT(lang);
+---
+
+<section id="hero" class="hero relative">
+  <div class="hero-stage relative flex flex-col justify-center overflow-hidden px-4 pt-14 pb-12 sm:px-8">
+    <div class="hero-window mx-auto w-full">
+      <Window title={`${t('hero.window')} — ${profile.name}`}>
+        {lesson?.data.youtubeId ? (
+          <YouTube id={lesson.data.youtubeId} title={lesson.data.title} playLabel={t('lesson.play')} bare priority />
+        ) : (
+          <div class="aspect-video bg-black"></div>
+        )}
+      </Window>
+      <div class="hero-caption mt-5 flex items-baseline justify-between gap-4">
+        <p class="font-display text-xl font-semibold tracking-tight sm:text-2xl">{profile.name}</p>
+        <p class="font-mono text-xs text-muted">{t('hero.caption')}</p>
+      </div>
+    </div>
+
+    <div class="hero-text mx-auto mt-14 w-full max-w-xl">
+      <p class="font-mono text-sm text-accent">{t('hero.hi')}</p>
+      <h1 class="hero-title font-display mt-4 font-semibold text-fg">
+        {t('hero.title.a')} <span class="text-accent">{t('hero.title.b')}</span>
+      </h1>
+      <div class="mt-6 space-y-3 leading-relaxed text-muted">
+        <p>{t('hero.p1')}</p>
+        <p>{t('hero.p2')}</p>
+      </div>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={pagePath('lessons', lang)} class="btn-primary">{t('hero.cta.primary')} →</a>
+        <a href={pagePath('about', lang)} class="btn-ghost">{t('hero.cta.secondary')}</a>
+      </div>
+    </div>
+
+    <p class="hero-hint pointer-events-none absolute inset-x-0 bottom-6 hidden text-center font-mono text-[11px] text-muted" aria-hidden="true">
+      {t('hero.scroll')}<span class="hero-hint-arrow mt-1 block">↓</span>
+    </p>
+  </div>
+</section>
+
+<style>
+  .hero-title {
+    font-size: clamp(34px, 4.2vw, 60px);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+  .hero-window { --w: 100%; max-width: var(--w); }
+  @media (min-width: 1024px) {
+    /* largura máxima que ainda cabe na altura da tela (16:9 + barra + legenda) */
+    .hero-window { --w: min(1100px, 88vw, calc((100dvh - 190px) * 16 / 9)); }
+  }
+
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .hero.is-animated { height: 230vh; }
+    .is-animated .hero-stage { position: sticky; top: 0; height: 100dvh; padding: 0; }
+    .hero.is-animated { --e: 0; --scale: 0.6; }
+    .is-animated .hero-window {
+      width: var(--w);
+      transform-origin: left center;
+      transform:
+        translateX(calc(var(--e) * (5vw - (100vw - var(--w)) / 2)))
+        scale(calc(1 - var(--e) * (1 - var(--scale))));
+      will-change: transform;
+    }
+    .is-animated .hero-caption { opacity: calc(1 - var(--e) * 2.5); }
+    .is-animated .hero-text {
+      position: absolute;
+      top: 50%;
+      /* começa logo depois da janela já encolhida */
+      --left: calc(5vw + min(1100px, 88vw, calc((100dvh - 190px) * 16 / 9)) * var(--scale) + 56px);
+      left: var(--left);
+      width: min(560px, calc(100vw - var(--left) - 5vw));
+      margin: 0;
+      opacity: var(--tx, 0);
+      transform: translateY(calc(-50% + (1 - var(--tx, 0)) * 28px));
+      pointer-events: var(--tx-events, none);
+    }
+    .is-animated .hero-hint { display: block; opacity: calc(1 - var(--e) * 4); }
+    .hero-hint-arrow { animation: nudge 1.8s ease-in-out infinite; }
+  }
+  @keyframes nudge { 50% { transform: translateY(5px); } }
+</style>
+
+<script>
+  const hero = document.getElementById('hero')!;
+    const desktop = matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
+  const clamp = (n: number) => Math.min(1, Math.max(0, n));
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    if (!desktop.matches) return;
+    const total = hero.offsetHeight - innerHeight;
+    const p = clamp(-hero.getBoundingClientRect().top / (total * 0.85));
+    const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; // ease-in-out
+    const tx = clamp((e - 0.45) / 0.45);
+    hero.style.setProperty('--e', e.toFixed(4));
+    hero.style.setProperty('--tx', tx.toFixed(4));
+    hero.style.setProperty('--tx-events', tx > 0.5 ? 'auto' : 'none');
+  };
+
+  const setup = () => {
+    hero.classList.toggle('is-animated', desktop.matches);
+    update();
+  };
+  desktop.addEventListener('change', setup);
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  setup();
+</script>

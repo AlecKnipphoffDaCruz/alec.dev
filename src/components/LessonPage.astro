@@ -5,7 +5,8 @@ import LessonCard from './LessonCard.astro';
 import TrackTag from './TrackTag.astro';
 import { render } from 'astro:content';
 import { levels } from '../data/tracks';
-import { useT, homePath, formatDate } from '../i18n/ui';
+import { useT, lessonsPath, formatDate } from '../i18n/ui';
+import Window from './Window.astro';
 import { getLessons, getPublishedLessons, toSeconds, ytThumb, type Lesson } from '../lib/lessons';
 
 interface Props { lesson: Lesson }
@@ -24,7 +25,7 @@ const ogImage = data.cover?.src ?? (data.youtubeId ? ytThumb(data.youtubeId, 'ma
 
 <Base title={`${data.title} · Alec Knipphoff da Cruz`} description={data.description} image={ogImage}>
   <article class="container-x pt-28 pb-20 sm:pt-32">
-    <a href={`${homePath(lang)}#lessons`} class="inline-flex items-center gap-2 font-mono text-xs text-muted transition hover:text-accent">
+    <a href={lessonsPath(lang)} class="inline-flex items-center gap-2 font-mono text-xs text-muted transition hover:text-accent">
       <span aria-hidden="true">←</span> {t('lesson.back')}
     </a>
 
@@ -41,7 +42,11 @@ const ogImage = data.cover?.src ?? (data.youtubeId ? ytThumb(data.youtubeId, 'ma
 
     <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div class="min-w-0">
-        {data.youtubeId && <YouTube id={data.youtubeId} title={data.title} playLabel={t('lesson.play')} playerId={playerId} priority />}
+        {data.youtubeId && (
+          <Window title={`${lesson.slug}.mp4`}>
+            <YouTube id={data.youtubeId} title={data.title} playLabel={t('lesson.play')} playerId={playerId} priority bare />
+          </Window>
+        )}
 
         <div class="mt-6 flex flex-wrap gap-3">
           {data.repo && (
